@@ -12,6 +12,21 @@
 
 ---
 
+## 📦 成品下载
+
+<https://github.com/Evefeis/water-reminder/releases>
+
+| 版本 | 说明 | 附件 |
+|---|---|---|
+| **v3.2.0** | 结构化包版，托盘常驻，午休/周末静默 | `WaterReminder-v3.2.0.exe`（35.7 MB） |
+| **悬浮版** | 桌面 Tom 悬浮窗 + 聊天气泡，可与任务栏版并存 | `WaterReminder-Float.exe`（21.1 MB） |
+| 完整版 | 任务栏进度条经典版 | `WaterReminder-Full.exe`（18.1 MB） |
+| 动画版 | 与完整版同源的另一条线 | `WaterReminder-Animated.exe`（18.1 MB） |
+
+> 仓库为 private，未登录时下载链接会返回 404，需先登录 GitHub 账号。
+
+---
+
 ## 快速开始
 
 双击运行 **`dist/喝水提醒.exe`** —— 就这一步，没有安装过程。
