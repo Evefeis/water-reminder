@@ -12,14 +12,15 @@
 
 | | 版本 | 大小 | 说明 |
 |---|---|---:|---|
-| **推荐** | **完整版 5** | 17.3 MB | 功能最全：提醒带按钮、快捷键记一杯、杯子容量、设置面板、达标统计、CSV 导出 |
-| 基线 | 完整版 | 18.1 MB | 精简版：托盘 + 任务栏进度 + 分散提醒 + 午休跳过 |
+| **推荐** | **悬浮窗版 v1.0** | 17.3 MB | 悬浮窗 + 任务栏两种模式，另有提醒按钮、快捷键、设置面板、达标统计、CSV 导出 |
+| 早期版 | 状态栏版 | 18.1 MB | 只有任务栏进度文字 + 分散提醒 + 午休跳过 |
 
 下载：<https://github.com/Evefeis/water-reminder/releases>
 
 > 仓库为 private，未登录时下载链接返回 404，需先登录 GitHub 账号。
 
 ---
+
 
 ## 完整版（基线）
 
@@ -36,7 +37,7 @@
 
 ---
 
-## 完整版 5（当前推荐）
+## 悬浮窗版 v1.0（当前版）
 
 **源码**：`喝水提醒_完整版5/喝水提醒/tray_reminder.py`（6,463 行，比基线多 266 行）
 **产物**：`喝水提醒_完整版5/喝水提醒/dist/WaterReminder.exe`（10-08 构建）
@@ -77,8 +78,8 @@ exe **不进 git**（build/dist 等打包产物），通过 Releases 分发：
 
 | Tag | 附件 | 大小 | 状态 |
 |---|---|---:|---|
-| [`full5`](notes/full5.md) | `WaterReminder-Full5.exe` | 17.3 MB | **正式** |
-| [`full`](notes/full.md) | `WaterReminder-Full.exe` | 18.1 MB | **正式** |
+| [`full5`](notes/full5.md) | `WaterReminder-Full5.exe` | 17.3 MB | **正式**（悬浮窗版 v1.0） |
+| [`full`](notes/full.md) | `WaterReminder-Full.exe` | 18.1 MB | **正式**（状态栏版） |
 
 > **附件名为何是英文**：GitHub 会**静默拒绝**非 ASCII 的附件名
 > （PATCH 返回 200、无报错，但 `name` 不变），故用英文名。
