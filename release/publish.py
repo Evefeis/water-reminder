@@ -26,25 +26,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (tag, 显示名, 说明文件, [(本地exe, 上传名)], 是否预发布)
 MILESTONES = [
-    ("v3.2.0", "喝水提醒 v3.2.0（结构化包版）",
-     "release/notes/v3.2.0.md",
-     [(r"tray_reminder_v3.2\tray_reminder_v3\dist\WaterReminder.exe",
-       "WaterReminder-v3.2.0.exe")],
+    ("full5", "喝水提醒 · 完整版 5（最新）",
+     "release/notes/full5.md",
+     [(r"喝水提醒_完整版5\喝水提醒\dist\WaterReminder.exe",
+       "WaterReminder-Full5.exe")],
      False),
 
-    ("full", "喝水提醒 · 完整版",
+    ("full", "喝水提醒 · 完整版（基线）",
      "release/notes/full.md",
      [(r"dist\喝水提醒.exe", "WaterReminder-Full.exe")],
-     True),
-
-    ("animated", "喝水提醒 · 动画版",
-     "release/notes/animated.md",
-     [(r"dist\喝水提醒_备份20260929.exe", "WaterReminder-Animated.exe")],
-     True),
-
-    ("float", "喝水提醒 · 桌面悬浮版（Tom）",
-     "release/notes/float.md",
-     [(r"dist_v2\喝水提醒_悬浮版.exe", "WaterReminder-Float.exe")],
      False),
 ]
 
