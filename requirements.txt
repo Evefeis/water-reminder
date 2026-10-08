@@ -1,0 +1,24 @@
+# 喝水提醒（Water Reminder）—— 运行依赖
+#
+# 复现环境（Windows）：
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# 版本为本机打包实测可用值，Python 3.12。
+# 说明：
+#   - winsound / tkinter / winreg 为标准库，无需安装（winsound 仅 Windows 有）
+#   - water_reminder、tray_reminder 为本项目自研模块，随源码入库
+
+# 界面：托盘图标 + 动画 PNG 渲染
+Pillow
+
+# 系统托盘图标
+pystray
+
+# ---------------------------------------------------------------
+# 打包 exe 时才需要（日常运行可不装）：
+#   Windows 上 pip install pyinstaller 后直接跑 build.py / build.bat
+#   注意：pyinstaller 在 Windows 上还需 pywin32，pip 会自动带上
+# ---------------------------------------------------------------
+pyinstaller

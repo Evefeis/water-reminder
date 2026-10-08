@@ -1,0 +1,105 @@
+# ============================================================
+# Python 通用忽略
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# 测试与类型检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# PyInstaller 产物（build_v2+dist_v2 共约 85M，可重新生成）
+# ============================================================
+build/
+build_v2/
+build_pack/
+dist/
+dist_v2/
+*.spec.bak
+*.manifest
+*.pkg
+*.pyz
+
+# ============================================================
+# IDE
+# ============================================================
+.idea/
+.vscode/
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# 打包好的成品（可由 build.py / build.bat 重新生成）
+# 保留 .zip 成品包：这是对外分发的文件，重建麻烦
+# ============================================================
+*.exe
+
+# ============================================================
+# 自检 / 调试截图
+# 说明：跑一次验证就会重新产出，不入库。
+#       但 tom_assets 下的成品动画图（stage1-4 等）必须保留，
+#       它们是程序运行依赖，见下方白名单。
+# ============================================================
+# _shot_*.png
+# _check*.png
+# _chk*.png
+# _pour*.png
+# _float_*.png
+# _anim_*preview*.png
+# _text_*.png
+# _polish*.png
+# _look_*.png
+# _review*.png
+# *_compare.png
+# *_overview.png
+# *_sorted_overview.png
+# *_ref_tom*.png
+# _test_keyed*.png
+# chart_preview.png
+# menu_preview.png
+# taskbar_preview.png
+# _preview_wall.png
+# _inp_*.png
+# _anim_preview.gif
+# _zoom_check.py
+# 保留：*.py（源码）、*.md（文档）、*.txt（标注）、*.ico、*.bat、*.vbs
+
+# ============================================================
+# 白名单：程序运行必需的成品动画素材
+# 说明：这些 PNG 是打包进 exe 的资源，丢了程序跑不起来。
+# ============================================================
+!tom_assets/stage*.png
+!tom_assets/sleep.png
+!tom_assets/pkg/**
+!tray_reminder_v3.2/tray_reminder_v3/tom_assets/**
+!tray_reminder_v3.2/tray_reminder_v3/*.png
+!tray_reminder_v3_hark/**/*.png
+!tray_reminder_v3_muse/**/*.png
+!喝水提醒_完整版/**
+!喝水提醒_动画版/**
+
+# ============================================================
+# 明确入库存档的分发包
+# ============================================================
+!*.zip
+!README.md
+!requirements.txt
