@@ -13,7 +13,8 @@
 
 | 版本 | 附件 | 大小 | 说明 |
 |---|---|---:|---|
-| **悬浮窗版 v1.0** | `WaterReminder-Full5.exe` | 17.3 MB | **当前版**。悬浮窗 + 任务栏两种模式，一个程序 |
+| **悬浮窗版 v1.1** | `WaterReminder-Full7.exe` | 20.2 MB | **最新**。Tom 三段升级提醒：举杯 → 冒气泡 → 跑到屏幕中间 |
+| 悬浮窗版 v1.0 | `WaterReminder-Full5.exe` | 17.3 MB | 悬浮窗 + 任务栏两种模式，一个程序 |
 | 状态栏版 | `WaterReminder-Full.exe` | 18.1 MB | 早期版，只有任务栏进度文字 |
 
 > 仓库为 private，未登录时下载链接会返回 404，需先登录 GitHub 账号。

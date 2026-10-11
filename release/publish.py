@@ -26,13 +26,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (tag, 显示名, 说明文件, [(本地exe, 上传名)], 是否预发布)
 MILESTONES = [
-    ("full5", "喝水提醒 · 完整版 5（最新）",
+    ("full7", "喝水提醒 · 悬浮窗版 v1.1（三段升级提醒）",
+     "release/notes/full7.md",
+     [(r"喝水提醒_完整版7\喝水提醒\dist\WaterReminder111.exe",
+       "WaterReminder-Full7.exe")],
+     False),
+
+    ("full5", "喝水提醒 · 悬浮窗版v1.0",
      "release/notes/full5.md",
      [(r"喝水提醒_完整版5\喝水提醒\dist\WaterReminder.exe",
        "WaterReminder-Full5.exe")],
      False),
 
-    ("full", "喝水提醒 · 完整版（基线）",
+    ("full", "喝水提醒 · 状态栏版",
      "release/notes/full.md",
      [(r"dist\喝水提醒.exe", "WaterReminder-Full.exe")],
      False),
