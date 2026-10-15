@@ -107,7 +107,7 @@ exe **不进 git**（build/dist 等打包产物），通过 Releases 分发：
 
 | Tag | 技术线 | 附件 | 大小 | 状态 |
 |---|---|---|---:|---|
-| [`v3-tauri`](notes/v3-tauri.md) | **Tauri** | `WaterReminder-v3.exe` | **6.9 MB** | **正式**（v3.0 灵动萌宠版） |
+| [`v3-tauri`](notes/v3-tauri.md) | **Tauri** | `WaterReminder-v3.exe` | **6.9 MB** | **正式**（v3.0.1 灵动萌宠版） |
 | [`full7`](notes/full7.md) | Python | `WaterReminder-Full7.exe` | 20.2 MB | **正式**（悬浮窗版 v1.1） |
 | [`full5`](notes/full5.md) | Python | `WaterReminder-Full5.exe` | 17.3 MB | **正式**（悬浮窗版 v1.0） |
 | [`full`](notes/full.md) | Python | `WaterReminder-Full.exe` | 18.1 MB | **正式**（状态栏版） |
@@ -118,7 +118,8 @@ exe **不进 git**（build/dist 等打包产物），通过 Releases 分发：
 >
 > 已验证全部 exe 下载 MD5 与本地一致，传输无损。
 Tauri 版 exe 来自 `D:\antigravity\喝水提醒_v3.exe`（7,178,240 字节，
-MD5 `68dc01f7...`），已确认含 `tauri` / `wry` / `WebView2` 特征串，
+MD5 `e7487763...`，v3.0.1 于 2026-10-15 替换旧版 `68dc01f7...`），
+已确认含 `tauri` / `wry` / `WebView2` 特征串，
 且 PE ProductVersion 2.0.1 与 `Cargo.toml` / `tauri.conf.json` 一致。
 
 ### 发布新版本

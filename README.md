@@ -20,6 +20,22 @@
 | 分支 | `main`（默认）、`python-line` | `v3-tauri` |
 | 说明文档 | 本文件 | 该分支内的 `README.md` |
 
+### Tauri 线 v3.0.1 更新（10-15）
+
+修复**进度胶囊边缘残留**：Tom 喝水后缩回屏幕边缘时，进度胶囊没跟着隐藏，
+会在屏幕边缘留下一小块残影。
+
+胶囊的显示状态原本只在喝水动作里被切换，但 Tom 缩回的**三条路径**
+（靠左贴边、靠右贴边、`tuckIn` 主动缩回）都漏了同步隐藏。
+修复就是在 `ui/float.js` 这三处各补两行：
+
+```js
+progressChip.classList.remove('chip-visible');
+progressChip.classList.add('chip-hidden');
+```
+
+改动量 `ui/float.js` **+8 行**，无其他文件改动。
+
 ### Tauri 线 v3.0 有什么
 
 - **屏幕边缘吸附**：拖到边缘（≤50px）自动入驻，贴边水平翻转严丝合缝
@@ -49,7 +65,7 @@
 
 | 版本 | 附件 | 大小 | 技术线 | 说明 |
 |---|---|---:|---|---|
-| **v3.0 Tauri 线** | `WaterReminder-v3.exe` | **6.9 MB** | Tauri | **体积最小**。边缘吸附、悬停探头、摸头微交互、长按波浪注水、Web Audio 音 |
+| **v3.0.1 Tauri 线** | `WaterReminder-v3.exe` | **6.9 MB** | Tauri | **体积最小**。边缘吸附、悬停探头、摸头微交互、长按波浪注水、Web Audio 音 |
 | **悬浮窗版 v1.1** | `WaterReminder-Full7.exe` | 20.2 MB | Python | 功能最全。三段升级提醒、统计日历、CSV 导出 |
 | 悬浮窗版 v1.0 | `WaterReminder-Full5.exe` | 17.3 MB | Python | 悬浮窗 + 任务栏双模式 |
 | 状态栏版 | `WaterReminder-Full.exe` | 18.1 MB | Python | 早期版，只有任务栏进度文字 |
