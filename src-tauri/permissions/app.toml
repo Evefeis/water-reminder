@@ -1,0 +1,34 @@
+[[permission]]
+identifier = "allow-commands"
+description = "Enables app commands"
+commands.allow = [
+    "cmd_get_state",
+    "cmd_record",
+    "cmd_undo",
+    "cmd_snooze",
+    "cmd_toggle_pause",
+    "cmd_toggle_dayoff",
+    "cmd_toggle_bonus",
+    "cmd_get_settings",
+    "cmd_save_settings",
+    "cmd_get_history",
+    "cmd_get_today",
+    "cmd_get_month",
+    "cmd_export_csv",
+    "cmd_get_log",
+    "cmd_set_float_enabled",
+    "cmd_get_float_pos",
+    "cmd_set_float_pos",
+    "cmd_get_monitor_info",
+    "cmd_set_float_bounds",
+    "cmd_set_window_pos",
+    "cmd_set_anim_level",
+    "cmd_set_tom_remind",
+    "cmd_set_sound",
+    "cmd_play_sound",
+    "cmd_set_autostart",
+    "cmd_reset_today",
+    "cmd_show_window",
+    "cmd_hide_window",
+    "cmd_quit"
+]

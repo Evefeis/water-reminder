@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+html, body { background: transparent; width: 340px; height: 170px; overflow: hidden; margin: 0; }
+#toast-card {
+  margin: 8px; padding: 14px 16px;
+  background: #161B22; border: 1px solid #30363D; border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.65);
+  animation: slideIn .25s ease-out;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+#toast-title { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+#toast-body { font-size: 13px; color: #8B949E; margin-bottom: 12px; line-height: 1.5; }
+#toast-btns { display: flex; gap: 8px; }
+#toast-btns button { flex: 1; padding: 8px 4px; font-size: 13px; }
+#toast-close {
+  position: absolute; top: 12px; right: 16px;
+  background: none; color: #8B949E; font-size: 16px; padding: 2px 6px;
+}
+#toast-close:hover { color: #E6EDF3; }
+</style>
+</head>
+<body>
+<div id="toast-card">
+  <button id="toast-close">×</button>
+  <div id="toast-title">该喝水啦</div>
+  <div id="toast-body"></div>
+  <div id="toast-btns">
+    <button id="btn-drink" class="primary"></button>
+    <button id="btn-cup"></button>
+    <button id="btn-snooze" class="ghost">10 分钟后</button>
+  </div>
+</div>
+<script src="shared.js"></script>
+<script>
+const { getCurrentWindow } = window.__TAURI__.window;
+const win = getCurrentWindow();
+let autoHide = null;
+
+async function hide() { clearTimeout(autoHide); await invoke('cmd_hide_window', { label: 'toast' }); }
+
+document.getElementById('toast-close').onclick = hide;
+document.getElementById('btn-snooze').onclick = async () => {
+  await invoke('cmd_snooze', { minutes: 10 });
+  hide();
+};
+
+(async () => {
+  await listen('show-toast', async ev => {
+    const { title, body, sug, cup } = ev.payload;
+    document.getElementById('toast-title').textContent = title || '该喝水啦';
+    document.getElementById('toast-body').textContent = body || '';
+    const b1 = document.getElementById('btn-drink');
+    b1.textContent = `喝了 ${sug} ml`;
+    b1.onclick = async () => { await invoke('cmd_record', { amount: sug, kind: 'water' }); hide(); };
+    const b2 = document.getElementById('btn-cup');
+    if (cup && cup !== sug) {
+      b2.style.display = '';
+      b2.textContent = `喝一杯 ${cup} ml`;
+      b2.onclick = async () => { await invoke('cmd_record', { amount: cup, kind: 'water' }); hide(); };
+    } else {
+      b2.style.display = 'none';
+    }
+    // 2 分钟无操作自动收起，避免窗口一直挡着
+    clearTimeout(autoHide);
+    autoHide = setTimeout(hide, 120000);
+    // 重新播放进入动画
+    const card = document.getElementById('toast-card');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  });
+})();
+</script>
+</body>
+</html>
