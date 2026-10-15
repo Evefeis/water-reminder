@@ -1,1 +1,0 @@
-hwnd=4984466 size=114x138 PrintWindow=1 light=3298 dark=7508 top30_light=2154

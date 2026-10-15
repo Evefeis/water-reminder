@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+body { padding: 18px 20px; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+#quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#quick button { flex: 1 1 28%; }
+.row { display: flex; gap: 8px; margin-bottom: 8px; }
+.row input { flex: 1; }
+#kinds { display: flex; gap: 6px; margin-bottom: 14px; }
+#kinds button.on { background: #1F6FEB; color: #fff; }
+#btns { display: flex; justify-content: flex-end; gap: 8px; }
+#tip { color: var(--warn); font-size: 12px; min-height: 18px; }
+</style>
+</head>
+<body>
+<h2>记录喝水</h2>
+<div id="quick"></div>
+<div class="row">
+  <input id="amount" type="number" placeholder="输入 ml" min="1" max="2000">
+</div>
+<div id="kinds">
+  <button data-k="water" class="on">水</button>
+  <button data-k="tea">茶</button>
+  <button data-k="coffee">咖啡</button>
+  <button data-k="milk">牛奶</button>
+</div>
+<div id="tip"></div>
+<div id="btns">
+  <button id="btn-cancel" class="ghost">取消</button>
+  <button id="btn-ok" class="primary">记录</button>
+</div>
+<script src="shared.js"></script>
+<script>
+const { getCurrentWindow } = window.__TAURI__.window;
+const win = getCurrentWindow();
+let kind = 'water';
+let cup = 300;
+
+document.querySelectorAll('#kinds button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#kinds button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    kind = b.dataset.k;
+  };
+});
+
+async function submit(amount) {
+  amount = parseInt(amount, 10);
+  if (!(amount > 0)) { document.getElementById('tip').textContent = '请输入有效的水量'; return; }
+  await invoke('cmd_record', { amount, kind });
+  win.hide();
+}
+
+document.getElementById('btn-ok').onclick = () => submit(document.getElementById('amount').value);
+document.getElementById('btn-cancel').onclick = () => win.hide();
+document.getElementById('amount').addEventListener('keydown', e => {
+  if (e.key === 'Enter') submit(e.target.value);
+});
+
+(async () => {
+  const s = await invoke('cmd_get_state');
+  cup = s.cup_ml;
+  const quick = [s.half_ml, s.sip_ml, 100, 150, 200, cup];
+  const box = document.getElementById('quick');
+  [...new Set(quick)].filter(x => x > 0).slice(0, 6).forEach(a => {
+    const b = document.createElement('button');
+    b.textContent = a + ' ml';
+    b.onclick = () => submit(a);
+    box.appendChild(b);
+  });
+  // 每次打开时聚焦输入框
+  await listen('tauri://focus', () => {
+    const inp = document.getElementById('amount');
+    inp.value = ''; inp.focus();
+  });
+  document.getElementById('amount').focus();
+})();
+</script>
+</body>
+</html>

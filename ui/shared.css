@@ -1,0 +1,47 @@
+/* 喝水提醒 · 深色主题公共样式 */
+:root {
+  --bg: #0D1117;
+  --card: #161B22;
+  --card-hi: #21262D;
+  --fg: #E6EDF3;
+  --muted: #8B949E;
+  --accent: #58A6FF;
+  --ok: #3FB950;
+  --warn: #F0883E;
+  --danger: #F85149;
+  --grid: #21262D;
+}
+* { box-sizing: border-box; user-select: none; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "微软雅黑", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 14px;
+}
+button {
+  font-family: inherit; cursor: pointer;
+  border: none; border-radius: 8px;
+  background: var(--card-hi); color: var(--fg);
+  padding: 8px 14px; font-size: 13px;
+}
+button:hover { background: #30363D; }
+button.primary { background: #1F6FEB; color: #fff; font-weight: bold; }
+button.primary:hover { background: #2F81F7; }
+button.ghost { background: transparent; color: var(--muted); }
+button.ghost:hover { color: var(--fg); background: var(--card-hi); }
+input[type="text"], input[type="number"] {
+  font-family: inherit;
+  background: var(--bg); color: #6FC3FF;
+  border: 1px solid var(--card-hi); border-radius: 6px;
+  padding: 6px 10px; font-size: 14px; text-align: center;
+  outline: none; user-select: text;
+}
+input:focus { border-color: var(--accent); }
+.card {
+  background: var(--card); border-radius: 12px; padding: 14px;
+}
+.muted { color: var(--muted); }
+.row { display: flex; align-items: center; gap: 8px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--card-hi); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }

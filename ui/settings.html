@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+body { padding: 16px 20px; }
+h2 { font-size: 16px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+.field { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.field label { width: 190px; font-size: 13px; flex-shrink: 0; }
+.field input { width: 90px; }
+.field .hint { color: var(--muted); font-size: 11px; }
+.field .est { color: var(--muted); font-size: 11px; width: 100%; margin-top: -4px; }
+.checks { margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.checks label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: #1F6FEB; }
+#days { display: flex; gap: 4px; }
+#days label { gap: 4px; font-size: 13px; background: var(--card); padding: 6px 10px; border-radius: 8px; }
+#days label.on { background: #1F6FEB; color: #fff; }
+#days input { display: none; }
+#tip { color: var(--warn); font-size: 12px; min-height: 18px; margin-top: 6px; }
+#btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h2 id="title">喝水提醒 · 设置</h2>
+<div class="sub">这些之后都能在托盘菜单「更多 → 设置」里改。</div>
+<div id="form"></div>
+<div class="checks" id="checks"></div>
+<div id="tip"></div>
+<div id="btns">
+  <button id="btn-sound" class="ghost">试听提示音</button>
+  <button id="btn-cancel" class="ghost">取消</button>
+  <button id="btn-save" class="primary">保存</button>
+</div>
+<script src="shared.js"></script>
+<script>
+const { getCurrentWindow } = window.__TAURI__.window;
+const win = getCurrentWindow();
+
+const FIELDS = [
+  ['goal_ml', '工作时段目标（ml）', '只算上班时间喝的'],
+  ['weight_kg', '体重（kg，可不填）', ''],
+  ['cup_ml', '杯子容量（ml）', '菜单和快捷键的「一杯」'],
+  ['work_start', '上班时间', '如 9:00'],
+  ['work_end', '下班时间', '如 18:30'],
+  ['lunch_start', '午休开始', '开始和结束相同 = 不午休'],
+  ['lunch_end', '午休结束', ''],
+  ['idle_min', '离开电脑多久不提醒（分钟）', '回来后补一次'],
+  ['max_per_hour_ml', '每小时最多建议（ml）', '超过就放慢提醒'],
+  ['max_per_remind_ml', '单次最多建议（ml）', ''],
+  ['bonus_ml', '「今天加量」加多少（ml）', ''],
+];
+const CHECKS = [
+  ['count_other_drinks', '茶 / 咖啡 / 牛奶计入目标'],
+  ['hotkey_enabled', '快捷键 Ctrl+Alt+W 记一杯（改动重启后生效）'],
+  ['sound_enabled', '提醒时播放提示音'],
+];
+const DAY_NAMES = ['一','二','三','四','五','六','日'];
+
+let S = null;
+const inputs = {};
+
+function buildForm() {
+  const form = document.getElementById('form');
+  form.innerHTML = '';
+  FIELDS.forEach(([key, label, hint]) => {
+    const row = document.createElement('div');
+    row.className = 'field';
+    const v = S[key] == null ? '' : S[key];
+    row.innerHTML = `<label>${esc(label)}</label>`;
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.value = v;
+    inputs[key] = inp;
+    row.appendChild(inp);
+    if (key === 'weight_kg') {
+      const b = document.createElement('button');
+      b.textContent = '按体重估算'; b.className = 'ghost'; b.style.fontSize = '12px';
+      b.onclick = estimate;
+      row.appendChild(b);
+    }
+    if (hint) {
+      const h = document.createElement('span'); h.className = 'hint'; h.textContent = hint;
+      row.appendChild(h);
+    }
+    if (key === 'weight_kg') {
+      const est = document.createElement('div'); est.className = 'est'; est.id = 'est-line';
+      const wrap = document.createElement('div'); wrap.appendChild(row); wrap.appendChild(est);
+      form.appendChild(wrap);
+    } else {
+      form.appendChild(row);
+    }
+  });
+
+  // 星期选择
+  const dayRow = document.createElement('div');
+  dayRow.className = 'field';
+  dayRow.innerHTML = '<label>提醒的日子</label>';
+  const dw = document.createElement('div'); dw.id = 'days';
+  DAY_NAMES.forEach((n, i) => {
+    const lb = document.createElement('label');
+    lb.innerHTML = `<input type="checkbox" ${S.workdays.includes(i) ? 'checked' : ''}>${n}`;
+    const cb = lb.querySelector('input');
+    const sync = () => lb.classList.toggle('on', cb.checked);
+    cb.onchange = sync; sync();
+    dw.appendChild(lb);
+  });
+  dayRow.appendChild(dw);
+  form.appendChild(dayRow);
+
+  const checks = document.getElementById('checks');
+  checks.innerHTML = '';
+  CHECKS.forEach(([key, label]) => {
+    const lb = document.createElement('label');
+    lb.innerHTML = `<input type="checkbox" ${S[key] ? 'checked' : ''}>${esc(label)}`;
+    lb.querySelector('input').dataset.key = key;
+    checks.appendChild(lb);
+  });
+}
+
+function estimate() {
+  const w = parseFloat(inputs.weight_kg.value);
+  const line = document.getElementById('est-line');
+  if (!(w >= 25 && w <= 250)) { line.textContent = '先填体重，例如 60'; return; }
+  const day = Math.round(w * 30 / 100) * 100;
+  const work = Math.round(day * 0.6 / 100) * 100;
+  inputs.goal_ml.value = work;
+  line.textContent = `全天约 ${day} ml，工作时段取六成 ≈ ${work} ml`;
+}
+
+const tip = msg => document.getElementById('tip').textContent = msg || '';
+
+document.getElementById('btn-save').onclick = async () => {
+  tip('');
+  const v = k => inputs[k].value.trim();
+  const num = k => { const n = parseInt(v(k), 10); if (isNaN(n)) throw k; return n; };
+  try {
+    const s = { ...S };
+    ['goal_ml','cup_ml','idle_min','max_per_hour_ml','max_per_remind_ml','bonus_ml'].forEach(k => s[k] = num(k));
+    s.weight_kg = v('weight_kg') === '' ? null : parseFloat(v('weight_kg'));
+    if (s.weight_kg !== null && isNaN(s.weight_kg)) throw 'weight_kg';
+    ['work_start','work_end','lunch_start','lunch_end'].forEach(k => {
+      if (!/^(\d{1,2}):(\d{2})$/.test(v(k))) throw k;
+      s[k] = v(k);
+    });
+    s.workdays = [...document.querySelectorAll('#days input')].map((c, i) => c.checked ? i : -1).filter(i => i >= 0);
+    document.querySelectorAll('#checks input').forEach(c => s[c.dataset.key] = c.checked);
+    await invoke('cmd_save_settings', { s });
+    win.hide();
+  } catch (k) {
+    tip(typeof k === 'string' && k.includes(':') ? `时间格式应为 9:00 这样：${v(k)}` : '数字格式不对，请检查一下');
+  }
+};
+document.getElementById('btn-cancel').onclick = () => win.hide();
+document.getElementById('btn-sound').onclick = () => invoke('cmd_play_sound');
+
+(async () => {
+  S = await invoke('cmd_get_settings');
+  buildForm();
+})();
+</script>
+</body>
+</html>
