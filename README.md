@@ -47,11 +47,15 @@
 
 <https://github.com/Evefeis/water-reminder/releases>
 
-| 版本 | 附件 | 大小 | 说明 |
-|---|---|---:|---|
-| **悬浮窗版 v1.1** | `WaterReminder-Full7.exe` | 20.2 MB | **最新**。Tom 三段升级提醒：举杯 → 冒气泡 → 跑到屏幕中间 |
-| 悬浮窗版 v1.0 | `WaterReminder-Full5.exe` | 17.3 MB | 悬浮窗 + 任务栏两种模式，一个程序 |
-| 状态栏版 | `WaterReminder-Full.exe` | 18.1 MB | 早期版，只有任务栏进度文字 |
+| 版本 | 附件 | 大小 | 技术线 | 说明 |
+|---|---|---:|---|---|
+| **v3.0 Tauri 线** | `WaterReminder-v3.exe` | **6.9 MB** | Tauri | **体积最小**。边缘吸附、悬停探头、摸头微交互、长按波浪注水、Web Audio 音 |
+| **悬浮窗版 v1.1** | `WaterReminder-Full7.exe` | 20.2 MB | Python | 功能最全。三段升级提醒、统计日历、CSV 导出 |
+| 悬浮窗版 v1.0 | `WaterReminder-Full5.exe` | 17.3 MB | Python | 悬浮窗 + 任务栏双模式 |
+| 状态栏版 | `WaterReminder-Full.exe` | 18.1 MB | Python | 早期版，只有任务栏进度文字 |
+
+> **Tauri 版需 WebView2 运行时**（Win10/11 一般已预装）；Python 版零依赖。
+> 两条线代码不通用，详见下方「两条技术线」。
 
 > 仓库为 private，未登录时下载链接会返回 404，需先登录 GitHub 账号。
 
