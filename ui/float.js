@@ -336,6 +336,8 @@ async function playDrinkAnim(amount, reached) {
       clearTimeout(tuckTimer);
       tuckTimer = setTimeout(async () => {
         if (!isMouseInside && !isMenuOpen() && !animRunning && !pouring) {
+          progressChip.classList.remove('chip-visible');
+          progressChip.classList.add('chip-hidden');
           await tuckIn();
         }
       }, 1000);
@@ -611,6 +613,8 @@ async function checkEdgeSnap(givenPos) {
       // 靠左贴边
       snappedEdge = 'left';
       isPeeking = false;
+      progressChip.classList.remove('chip-visible');
+      progressChip.classList.add('chip-hidden');
       redrawStage();
       const targetWinX = screenLeft - TOM_OFFSET - (TOM_W - PEEK_VISIBLE);
       await animateWindowX(pos.x, targetWinX, pos.y);
@@ -619,6 +623,8 @@ async function checkEdgeSnap(givenPos) {
       // 靠右贴边
       snappedEdge = 'right';
       isPeeking = false;
+      progressChip.classList.remove('chip-visible');
+      progressChip.classList.add('chip-hidden');
       redrawStage();
       const targetWinX = screenRight - TOM_RIGHT_IN_WIN + (TOM_W - PEEK_VISIBLE);
       await animateWindowX(pos.x, targetWinX, pos.y);
@@ -666,6 +672,8 @@ async function peekOut() {
 async function tuckIn() {
   if (!snappedEdge || !isPeeking || isMouseInside || isMenuOpen() || animRunning || pouring) return;
   isPeeking = false;
+  progressChip.classList.remove('chip-visible');
+  progressChip.classList.add('chip-hidden');
   try {
     const pos = await win.outerPosition();
     const mon = await invoke('cmd_get_monitor_info');
